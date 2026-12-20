@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: voxlens-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://gateway01.ap-south-1.prod.aws.tidbcloud.com:4000/voxlens?useSSL=true&requireSSL=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  hikari:
+      max-lifetime: 240000
+      keepalive-time: 120000
+      maximum-pool-size: 5  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:demo}
+  api-key: ${CLOUDINARY_API_KEY:demo}
+  api-secret: ${CLOUDINARY_API_SECRET:demo}
