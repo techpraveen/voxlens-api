@@ -1,5 +1,6 @@
 package com.voxlens.api.controller;
 
+import com.voxlens.api.dto.HealthResponse;
 import com.voxlens.api.entity.*;
 import com.voxlens.api.repository.*;
 import com.voxlens.api.service.PhotoStorageService;
@@ -33,8 +34,8 @@ public class VoxLensController {
     }
 
     @GetMapping("/health")
-    public Map<String, String> health() {
-        return Map.of("status", "UP", "service", "voxlens-api");
+    public ResponseEntity<HealthResponse> health() {
+        return ResponseEntity.ok(new HealthResponse("UP", "voxlens-api", Instant.now()));
     }
 
     @PostMapping("/consent")
